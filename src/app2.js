@@ -163,13 +163,25 @@ const EXPS={
    stage:`<div class="stage"><div style="display:grid;justify-items:center"><div class="gauge"><div class="lq"><svg viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path class="w2" d="M0 14 Q50 0 100 14 T200 14 T300 14 T400 14 T500 14 T600 14 V28 H0Z" fill="var(--brand)"/><path class="w" d="M0 14 Q50 28 100 14 T200 14 T300 14 T400 14 T500 14 T600 14 V28 H0Z" fill="var(--brand)"/></svg><div class="body"></div></div><b>64%</b></div><input class="range" type="range" min="0" max="100" value="64" aria-label="Gauge level"></div></div>`},
  turntable:{t:"3D Turntable",tag:"3D",d:"Drag to spin the cube. It keeps its momentum when you let go.",
    stage:`<div class="stage st3"><div class="tt"><div class="f1">RO</div><div class="f2">KU</div><div class="f3">R'</div><div class="f4">08</div><div class="f5"></div><div class="f6"></div></div></div>`,cta:`<button type="button" class="btn" data-spin>Spin it</button>`},
+ /* Reserved apps: built as full-screen tools in the app window (src/future.js, APPS).
+    Remove draft:true once APPS.<id> exists. */
+ notepad:{t:"Notepad",tag:"Tool",draft:true,app:true,d:"A sketch pad with custom pens, brushes and an eraser. Export your page as a PDF or JPEG in the size you need.",
+   stage:`<div class="stage soon note-prev" aria-hidden="true"><svg viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 86c22-38 40-52 58-40s20 34 44 18 34-46 52-30 22 30 38 20" opacity=".9"/><path d="M14 104h192" stroke-width="1" opacity=".25"/></svg><span class="nib">${svg("pen")}</span></div>`,
+   cta:`<button type="button" class="btn pri" data-app="notepad">Open Notepad</button>`},
+ rubik:{t:"Rubik's Cube",tag:"Game",draft:true,app:true,d:"A 3D Rubik's cube you can turn, scramble and solve, with a move counter and timer.",
+   stage:`<div class="stage soon rubik-prev" aria-hidden="true"><div class="rk3">${["#e11d48","#f59e0b","#10b981","#3b82f6","#f8fafc","#facc15","#3b82f6","#e11d48","#10b981"].map(c=>`<i style="background:${c}"></i>`).join("")}</div></div>`,
+   cta:`<button type="button" class="btn pri" data-app="rubik">Play</button>`},
  glow:{t:"Glowing Chat Input",tag:"AI UI",full:true,d:"An animated border glow for an AI chat field. Press the button to watch it type.",
    stage:`<div class="stage"><div class="glow"><input type="text" placeholder="Ask Rohit's portfolio anything…" aria-label="Glowing chat input demo"></div></div>`,cta:`<button type="button" class="btn" data-type>Type a question</button>`}
 };
-function expCard(id){ const e=EXPS[id]; return `<article class="exp rv" data-id="${id}" data-x="${id}" data-rail="${esc(e.t)}">${e.stage}<div class="bd"><div class="eh"><h3>${esc(e.t)}</h3><span class="chip">${esc(e.tag)}</span></div><p>${esc(e.d)}</p>${e.cta?`<div class="ea">${e.cta}</div>`:""}</div></article>`; }
-$("#homeExp").innerHTML=["mask","snake","cricket","otp"].map(expCard).join("");
+function expCard(id){ const e=EXPS[id]; return `<article class="exp rv" data-id="${id}" data-x="${id}" data-rail="${esc(e.t)}">${e.draft?`<span class="draft-tag">Draft</span>`:""}${e.stage}<div class="bd"><div class="eh"><h3>${esc(e.t)}</h3><span class="chip">${esc(e.tag)}</span></div><p>${esc(e.d)}</p>${e.cta?`<div class="ea">${e.cta}</div>`:""}</div></article>`; }
+/* Which experiments show, in order. Drafts are skipped unless the site is in preview mode. */
+const EXP_HOME=["mask","snake","cricket","otp"];
+const EXP_ALL=["mask","notepad","rubik","snake","cricket","otp"];
+const expList=ids=>ids.filter(id=>EXPS[id]&&live(EXPS[id]));
+$("#homeExp").innerHTML=expList(EXP_HOME).map(expCard).join("");
 $("#homeExp").querySelectorAll("[data-rail]").forEach(el=>el.removeAttribute("data-rail"));
-$("#allExp").innerHTML=["mask","snake","cricket","otp"].map(expCard).join("");
+$("#allExp").innerHTML=expList(EXP_ALL).map(expCard).join("");
 $$(".exp").forEach(card=>{
   const x=card.dataset.x;
   if(x==="snake"){ const cv=card.querySelector("canvas"), ctx=cv.getContext("2d"); let W=0,H=0,cs=14,cols=0,rows=0,snake=[],dir=[1,0],food=[0,0],timer=0;
@@ -332,7 +344,7 @@ const POSTS=[
    "🚘 Cars don't stop with one owner. They move on, change hands and continue their journey.",
    "The open circle reflects a system designed not to lock people in, but to move with them as their needs evolve.",
    "Sometimes the smallest design changes carry the biggest ideas. Great products evolve their identity when the company evolves."]}
-].filter(p=>!p.draft);
+].filter(live);
 const postCov=p=>`<div class="cov${p.img?" has-img":""}"><div class="g" style="background:${coverBg(p.c)}"></div><div class="gr"></div>${p.img?`<span class="ci"><img src="${esc(p.img)}" alt="${esc(p.imgAlt||"")}" loading="lazy" decoding="async"></span>`:""}<span class="tg">${esc(p.tag)}</span></div>`;
 let bfilter="All";
 function renderBlogs(){
@@ -535,6 +547,3 @@ route(); setCondensed();
   document.documentElement.addEventListener("mouseleave",()=>{ wrap.classList.remove("on"); on=false; });
   addEventListener("blur",()=>{ wrap.classList.remove("on"); on=false; });
 })();
-</script>
-</body>
-</html>

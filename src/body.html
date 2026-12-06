@@ -72,6 +72,17 @@
       <div class="egrid elist" id="homeExp"></div>
     </section>
   </div>
+
+  <!-- RESERVED: Kind words. Fills from KIND_WORDS in src/core.js and shows itself once it has entries. -->
+  <div class="slot" data-slot="kind" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Kind words" aria-labelledby="hk-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Kind words</p><h2 class="h2" id="hk-h">What people say <em>after working with me</em></h2></div></div>
+      <div class="kw" id="kindWords"></div>
+    </section>
+  </div>
+  </div>
   <div class="hr"></div>
   <div class="frame">
     <section class="sec" data-rail="Stack" aria-labelledby="hs-h">
@@ -191,12 +202,44 @@
       </div>
     </section>
   </div>
+
+  <!-- RESERVED: Now. Fills from NOW in src/core.js. -->
+  <div class="slot" data-slot="now" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Now" aria-labelledby="now-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Now</p><h2 class="h2" id="now-h">What I'm <em>working on right now</em></h2></div><p class="mono now-up" id="nowUp"></p></div>
+      <ul class="nowl" id="nowList"></ul>
+    </section>
+  </div>
+  </div>
   <div class="hr"></div>
   <div class="frame">
     <section class="sec" data-rail="Journey" aria-labelledby="j-h">
       <div class="shead"><div><p class="kick"><b>01</b> Journey</p><h2 class="h2" id="j-h">Where I've worked</h2></div></div>
       <div class="rows" id="journey"></div>
     </section>
+  </div>
+
+  <!-- RESERVED: Honours. Fills from HONOURS in src/core.js (entries still marked "xyz" stay hidden). -->
+  <div class="slot" data-slot="honours" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Honours" aria-labelledby="ho-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Honours</p><h2 class="h2" id="ho-h">Competitions <em>and awards</em></h2></div></div>
+      <div class="rows" id="honours"></div>
+    </section>
+  </div>
+  </div>
+  <!-- RESERVED: Featured & talks. Fills from FEATURED in src/core.js. -->
+  <div class="slot" data-slot="featured" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Featured" aria-labelledby="fe-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Featured &amp; talks</p><h2 class="h2" id="fe-h">Where I've <em>shared my work</em></h2></div></div>
+      <div class="rows" id="featured"></div>
+    </section>
+  </div>
   </div>
   <div class="hr"></div>
   <div class="frame">
@@ -297,3 +340,9 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cursor-wrapper" id="cursor" popover="manual" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-circle"></div><span class="cursor-label">View</span></div>
+<!-- App window: full-screen tools opened from Experiments (Notepad, Rubik's cube, ...). See APPS in src/future.js. -->
+<dialog class="app-shell" id="appShell" aria-labelledby="appTitle">
+  <div class="app-bar"><b id="appTitle">App</b><span class="app-tools" id="appTools"></span><button type="button" class="btn app-x" id="appClose">Close</button></div>
+  <div class="app-body" id="appBody"></div>
+</dialog>
+<a class="pv-badge" id="pvBadge" href="?preview=off" hidden>Preview mode: drafts visible <b>Exit</b></a>

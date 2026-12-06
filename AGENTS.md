@@ -1,0 +1,206 @@
+# Working on this portfolio
+
+A guide for anyone (person or AI assistant) adding to Rohit Kumawat's portfolio. The layout
+is already decided. Read this before changing anything, add content into the slots that
+exist, and you should never need to design a new section from scratch.
+
+## The ground rules
+
+1. **Edit `src/`, never `index.html` directly.** `index.html` is generated. After any change run
+   `sh build.sh`, which concatenates the parts in this order:
+   `head.html, body.html, core.js, app.js, globe.js, app2.js, future.js, end.html`.
+2. **Content is data.** Projects, artworks, posts, experiments, journey, honours and the reserved
+   sections are arrays near the top of `src/core.js` or in `src/app2.js`. Add an entry and the
+   page renders it. Don't hand-write card HTML.
+3. **Reuse, don't invent.** New things use the existing classes and tokens below. A new section
+   copies the section pattern exactly.
+4. **Only real content.** Never invent quotes, testimonials, results, press or numbers. Leave a
+   list empty rather than fill it with samples; empty reserved sections stay hidden.
+5. **Test before pushing**: build, open the page in a browser (or Playwright), check both themes
+   (dark is the default), a 1280px and a 390px width, and the console for errors.
+6. **Push straight to `main`** on `github.com/kuro7109/portfolioRoku` (the owner asked for direct
+   pushes). Copy new asset folders along with `index.html`.
+
+## Architecture
+
+A single static page with no framework and no build tooling beyond `build.sh`. It's hash-routed:
+`#home`, `#work`, `#experiments`, `#arts`, `#blogs`, `#about`, `#resume`, `#book`. Deep links:
+`#work/<project-id>` scrolls to a project, and `#arts/<collection>` opens an art collection.
+
+| File | What lives there |
+| --- | --- |
+| `src/head.html` | `<head>`, fonts, design tokens, **all CSS** |
+| `src/body.html` | All page markup, including the reserved sections and the app window |
+| `src/core.js` | **Content data**, drafts and preview switches, icons (`IC`), haptics, loader |
+| `src/app.js` | Theme, header, router (`PAGES`, `route()`), section rail, hero, weather, work page |
+| `src/globe.js` | The revolving skills network on Home |
+| `src/app2.js` | Experiments (`EXPS`), arts, about, chat, blogs (`POSTS`), book a call, footer |
+| `src/future.js` | Reserved sections, auto section numbers, the app window (`APPS`), the preview badge |
+| `src/end.html` | Closing `</script></body></html>` |
+
+Helpers available everywhere: `$(sel)`, `$$(sel, root)`, `esc(text)` (always escape data put
+into HTML), `svg(iconName)`, `hydrateIcons()`, `haptic("light")`, `live(item)`, `PREVIEW`.
+
+## Design system
+
+Use these tokens; never hard-code colours that should follow the theme.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#ffffff` | `#0a0a0a` | Page background |
+| `--fg` | `#0a0a0a` | `#fafafa` | Text |
+| `--muted-fg` | `#737373` | `#a1a1a1` | Secondary text |
+| `--secondary` | `#f5f5f5` | `#262626` | Raised surfaces, hover rows |
+| `--border` | `#e5e5e5` | `rgba(255,255,255,.1)` | Hairlines |
+| `--brand` | `#adfa1d` | `#adfa1d` | The one accent (lime); use sparingly |
+
+- Type: `--sans` (TikTok Sans) for everything, `--mono` (IBM Plex Mono) for labels, dates and
+  kickers, and `--hand` (Reenie Beanie) only for the footer quote and sticky notes. Body text is 18px.
+- Layout width: wrap sections in `<div class="frame">`. Separate sections with `<div class="hr"></div>`.
+- Motion: `--ease-out` for entrances and `--spring` for presses. Add `class="rv"` to fade-and-rise
+  on scroll. Respect `prefers-reduced-motion`.
+- Icons: add an SVG path to `IC` in `core.js`, then use `<i data-ic="name"></i>` in markup or
+  `svg("name")` in JS.
+- Copy voice: plain, short and first person ("I"). Sentence case. Rohit's philosophy is minimal and
+  functional: "design you barely notice, because it just works".
+- The site is built for laptops and desktops (the loader says so), but it must not break on phones.
+
+### The section pattern
+
+Every section looks like this. Copy it; don't restyle it.
+
+```html
+<div class="hr"></div>
+<div class="frame">
+  <section class="sec" data-rail="Short label" aria-labelledby="x-h">
+    <div class="shead"><div>
+      <p class="kick"><b>00</b> Kicker</p>
+      <h2 class="h2" id="x-h">Plain part <em>muted part</em></h2>
+    </div></div>
+    <!-- content -->
+  </section>
+</div>
+```
+
+- `data-rail` adds the section to the ruler on the left.
+- A two-digit number in `.kick b` is renumbered automatically, in page order (`future.js`), so
+  write `00` and let it count.
+- Lists of rows (journey, honours, featured) use `.rows` > `.rowi` with four cells:
+  `<b>title<small>sub</small></b><span class="co">org</span><span>detail</span><span class="y">year</span>`.
+
+## Drafts and preview mode
+
+- `DRAFT_PAGES` (core.js) hides whole pages from the nav, footer and router.
+- `draft:true` on a project, artwork, post or experiment hides that item.
+- **Preview mode**: open the live site with `?preview` (for example
+  `https://<domain>/?preview#experiments`). Every draft shows with an orange "Draft" tag, empty
+  reserved sections show as dashed outlines that say which list feeds them, and a badge in the
+  corner lets you exit. `?preview=off` turns it off. It's remembered only in that browser, so
+  visitors never see drafts.
+
+Current drafts: the Spotify Redesign and Specter projects; the Jab We Met and HIMYM artworks;
+the "What product management actually is" post; and the Notepad and Rubik's cube experiments.
+
+## How to add things
+
+### A project (Work page and Home)
+Add an object to `PROJECTS` in `core.js`:
+`{id, n, type, f:["product"|"uiux"|"brand"], yr, client, c:[3 hex colours for the cover], d, role?, live?, cs?}`.
+For a case-study deck, export the slides as `case-studies/<id>/part-1.jpg …` and set
+`cs:{dir:"case-studies/<id>", w:1440, h:Array(N).fill(810), deck:true}`. The order of the array
+is the order on the site.
+
+### An artwork
+Pick a collection in `ART_SETS` (Sketchbook `ARTS`, Digital Canvas `DIGITAL`, Through the Lens
+`LENS`, Caricatures `CARICATURES`) and add `{src, w, h, t, pos?}`. Resize images to at most 1600px
+on the long side, as progressive JPEG at quality 82 to 86. `peek:[titles]` on a collection picks
+its three preview cards. `pos:"x% y%"` sets the crop focus of a preview.
+
+### A blog post
+Add to `POSTS` in `app2.js`: `{t, tag, date:"Mon YYYY", min, c:[colours], ex, body:[...], img?, imgAlt?}`.
+The first post is the featured card. `body` blocks:
+
+| Block | Renders |
+| --- | --- |
+| `"text"` | A paragraph |
+| `{h:"Heading"}` | A sub-heading |
+| `{ul:[["Bold lead","text"], …]}` | A bullet list with bold leads |
+| `{fig:"path.png", alt, cap}` | An image on a white panel with a caption |
+| `{sw:["#hex", …], cap}` | Colour swatches |
+| `{note:"text"}` | A highlighted box (helplines, disclaimers) |
+| `{src:[["Title","url"], …]}` | A numbered sources list (always add one for factual posts) |
+
+Blog voice: first person, simple enough for a 10th-class student, with facts sourced and linked.
+Put post images in `blogs/`.
+
+### An experiment
+Add an entry to `EXPS` in `app2.js`: `{t, tag, d, stage:"<div class='stage'>…</div>", cta?, big?, draft?, app?}`,
+then list its id in `EXP_HOME` and/or `EXP_ALL` (just below `EXPS`), in display order. Live
+previews (canvas animations) are wired per id in the `$$(".exp").forEach(...)` block.
+
+### A full-screen tool or game (the app window)
+For anything bigger than a card, such as the **Notepad** and **Rubik's cube** that are already
+reserved:
+
+1. Keep the card in `EXPS` with a button `data-app="<id>"` (both reserved cards already have one).
+2. In `src/future.js` (or a new file added to `build.sh` before `end.html`), register:
+
+```js
+APPS.notepad={ title:"Notepad", mount(body, tools, close){
+  // build the tool inside `body` (fills the screen under the top bar)
+  // put buttons in `tools` (the centre of the top bar)
+  return ()=>{ /* cleanup: stop loops, remove listeners */ };
+}};
+```
+
+3. Remove `draft:true` from the card, build and test. Until `APPS.<id>` exists, the window
+   shows "Coming soon", so the card can never break.
+
+Specs the owner asked for:
+- **Notepad**: drawing with custom pens and tools (pen, brush or marker, highlighter, eraser,
+  colours, stroke sizes, undo and redo, clear), exportable to **PDF and JPEG in different sizes**
+  (for example A4, A5, square, 16:9 and the screen size). Render to a canvas at the chosen size; build the PDF
+  with jsPDF from cdnjs, pinned to an exact version.
+- **Rubik's cube**: a 3D cube you can turn with mouse or touch and the keyboard, with scramble,
+  solve or reset, a move counter and a timer. CSS 3D or three.js from cdnjs, pinned to an exact version.
+
+### Reserved sections (built, hidden until they have content)
+Fill these lists in `core.js` and the section appears in its place, numbered automatically:
+
+| List | Where it appears | Entry shape |
+| --- | --- | --- |
+| `KIND_WORDS` | Home, after Experiments | `{q:"quote", n:"Name", r:"Role, Company", url?}` (real, attributed quotes only) |
+| `NOW` and `NOW_UPDATED` | About, after the intro | `{t:"title", d:"one line"}`; `NOW_UPDATED:"Jan 2027"` |
+| `HONOURS` | About, after Journey | `{t, org, res, y}`; an entry shows once `res` no longer contains "xyz" |
+| `FEATURED` | About, after Honours | `{t, org, kind:"Talk"|"Article"|"Podcast"|"Workshop", y, url?}` |
+
+### A new page
+1. Add `<div class="page" data-page="name" hidden><div class="frame"><section class="sec ptop" data-rail="…">…</section></div></div>`
+   to `body.html`, next to the other pages.
+2. Add `"name"` to `PAGES` in `app.js`.
+3. Add a nav link in `body.html`, `<a class="ni" href="#name" data-p="name"><i data-ic="icon"></i><span class="lbl">Label</span></a>`,
+   and the same entry in the footer menu list in `app2.js` (`$("#fMenu")`).
+4. To build it hidden first, add `"name"` to `DRAFT_PAGES`.
+
+The nav has room for about two more items at 1280px. Past that, merge pages rather than shrinking
+the nav.
+
+### The resume
+Replace `resume/Rohit_Kumawat_CV.pdf`, then regenerate `resume/cv.png` from it (render at about 230
+dpi, quantised PNG) and update the link hotspots in the Resume page markup. They are percentages
+taken from the PDF's link annotations.
+
+### The chat (Gemini)
+Not built yet. **Never put an API key in client code.** Put it in a Vercel environment variable
+`GEMINI_API_KEY` behind a serverless function `/api/chat`, and have the existing chat UI call that.
+Decide first with the owner whether it speaks as Rohit or about him.
+
+## Deploying
+
+The site is static. On Vercel, import the GitHub repo with framework **Other** and no build
+command. GitHub Pages also works. The claude.ai artifact preview blocks file downloads, so the
+resume's Download button only works on the real host.
+
+## Still to build (the owner wants reminding)
+- Notepad with a custom pen and tools, exporting to PDF and JPEG in different sizes (reserved: `notepad`)
+- Rubik's cube game (reserved: `rubik`)
