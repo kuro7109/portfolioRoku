@@ -171,7 +171,7 @@ function sprayPreview(){ let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483
 const EXPS={
  mask:{t:"Face Mask Detection",tag:"AI/ML",big:true,d:"A computer-vision model that checks whether a face is wearing a mask. Try it live in the browser.",
    stage:`<div class="stage mask"><video src="experiments/facemask.mp4" poster="experiments/facemask-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true" width="540" height="380"></video></div>`,
-   cta:`<a class="btn pri" href="https://facemaskdetectionbyroku.streamlit.app" target="_blank" rel="noopener">Try the model ${svg("ne")}<span class="sr"> (opens in a new tab)</span></a>`},
+   cta:`<a class="btn pri" href="https://facemaskdetectionbyroku.streamlit.app" target="_blank" rel="noopener">Try the model ${svg("ne")}<span class="sr"> (opens in a new tab)</span></a><small class="ea-note">Free hosting: if it's asleep, it wakes up in under a minute.</small>`},
  snake:{t:"Snake",tag:"Game",d:"The classic, rebuilt for the browser, with speeds from Slow to Extreme.",
    stage:`<div class="stage snake"><canvas aria-hidden="true"></canvas><span class="chip live">Live preview</span></div>`,
    cta:`<a class="btn pri" href="https://dotsgame-owcu.vercel.app" target="_blank" rel="noopener">Play Snake ${svg("ne")}<span class="sr"> (opens in a new tab)</span></a>`},
