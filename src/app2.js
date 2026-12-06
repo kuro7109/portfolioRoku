@@ -317,8 +317,9 @@ const POSTS=[
    "Most of the work is choosing. There are always more good ideas than time, so the real skill is ranking them by impact and effort, and being clear about what you're not doing and why.",
    "Then comes measuring. A launch isn't the finish line; it's the start of finding out whether you were right. Decide what success looks like before you ship, so the numbers can tell you something instead of confirming whatever you hoped.",
    "Design and product management aren't separate jobs so much as two angles on the same question: what should exist, and how should it feel to use it?"]},
- {t:"CARS24 didn't just change a logo",tag:"Branding",date:"Nov 2026",min:2,c:["#4736fe","#0072bd","#0d0b2e"],ex:"They changed the philosophy behind their brand: from an urgent all-caps startup to an open circle built around movement.",
+ {t:"CARS24 didn't just change a logo",img:"blogs/cars24-rebrand.png",imgAlt:"The old CARS24 logo, an orange-bordered all-caps badge, next to the new Cars24 logo with an open-circle symbol and sentence-case wordmark in purple",tag:"Branding",date:"Nov 2026",min:2,c:["#4736fe","#0072bd","#0d0b2e"],ex:"They changed the philosophy behind their brand: from an urgent all-caps startup to an open circle built around movement.",
   body:["CARS24 didn't just change a logo. They changed the philosophy behind their brand.",
+   {fig:"blogs/cars24-rebrand.png",alt:"Old CARS24 logo on the left, new Cars24 logo on the right",cap:"Before and after: the 2015 badge and the new open-circle identity."},
    "When the company launched in 2015, it was boldly and urgently presented as CARS24. It reflected the mindset of a young startup trying to break into a market that wasn't easy to enter.",
    "Today, it's Cars24. (What did they change? Same imo 🤔)",
    "A subtle shift from uppercase to sentence case, but the tone feels very different. Less aggressive. More human. More confident.",
@@ -332,7 +333,7 @@ const POSTS=[
    "The open circle reflects a system designed not to lock people in, but to move with them as their needs evolve.",
    "Sometimes the smallest design changes carry the biggest ideas. Great products evolve their identity when the company evolves."]}
 ].filter(p=>!p.draft);
-const postCov=p=>`<div class="cov"><div class="g" style="background:${coverBg(p.c)}"></div><div class="gr"></div><span class="tg">${esc(p.tag)}</span></div>`;
+const postCov=p=>`<div class="cov${p.img?" has-img":""}"><div class="g" style="background:${coverBg(p.c)}"></div><div class="gr"></div>${p.img?`<span class="ci"><img src="${esc(p.img)}" alt="${esc(p.imgAlt||"")}" loading="lazy" decoding="async"></span>`:""}<span class="tg">${esc(p.tag)}</span></div>`;
 let bfilter="All";
 function renderBlogs(){
   const tags=["All",...new Set(POSTS.map(p=>p.tag))];
@@ -349,7 +350,7 @@ function openReader({cov,meta,title,paras,back,from,label,wide}){
   readerEl.addEventListener("click",e=>{ if(e.target===readerEl) closePost(); });
   document.body.appendChild(readerEl); root.style.overflow="hidden"; $("#readerClose").addEventListener("click",closePost); $("#readerClose").focus(); haptic("light");
 }
-const blk=x=>typeof x==="string"?`<p>${esc(x)}</p>`:x.h?`<h3 class="rh">${esc(x.h)}</h3>`:x.ul?`<ul class="rl">${x.ul.map(([b,t])=>`<li><b>${esc(b)}.</b> ${esc(t)}</li>`).join("")}</ul>`:x.note?`<aside class="rnote">${esc(x.note)}</aside>`:x.src?`<h3 class="rh">Sources</h3><ol class="rsrc">${x.src.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol>`:x.sw?`<p>${esc(x.cap)}</p><div class="sw">${x.sw.map((c,i)=>`${i?'<span aria-hidden="true">→</span>':""}<span class="swc"><i style="background:${c}"></i>${esc(c)}</span>`).join("")}</div>`:"";
+const blk=x=>typeof x==="string"?`<p>${esc(x)}</p>`:x.h?`<h3 class="rh">${esc(x.h)}</h3>`:x.ul?`<ul class="rl">${x.ul.map(([b,t])=>`<li><b>${esc(b)}.</b> ${esc(t)}</li>`).join("")}</ul>`:x.fig?`<figure class="rfig"><img src="${esc(x.fig)}" alt="${esc(x.alt||"")}" loading="lazy" decoding="async">${x.cap?`<figcaption>${esc(x.cap)}</figcaption>`:""}</figure>`:x.note?`<aside class="rnote">${esc(x.note)}</aside>`:x.src?`<h3 class="rh">Sources</h3><ol class="rsrc">${x.src.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol>`:x.sw?`<p>${esc(x.cap)}</p><div class="sw">${x.sw.map((c,i)=>`${i?'<span aria-hidden="true">→</span>':""}<span class="swc"><i style="background:${c}"></i>${esc(c)}</span>`).join("")}</div>`:"";
 function openPost(i,from){
   const p=POSTS[i];
   const paras=p.soon?`<p>${esc(p.ex)}</p><p style="color:var(--muted-fg)">This case study is being written. Check back soon.</p>`:(p.body||[p.ex]).map(blk).join("");
