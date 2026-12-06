@@ -373,12 +373,11 @@ const POSTS=[
    "The open circle reflects a system designed not to lock people in, but to move with them as their needs evolve.",
    "Sometimes the smallest design changes carry the biggest ideas. Great products evolve their identity when the company evolves."]}
 ].filter(live);
-const postCov=p=>`<div class="cov${p.img?" has-img":""}"><div class="g" style="background:${coverBg(p.c)}"></div><div class="gr"></div>${p.cover?`<img class="cf" src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">`:""}${p.img?`<span class="ci"><img src="${esc(p.img)}" alt="${esc(p.imgAlt||"")}" loading="lazy" decoding="async"></span>`:""}<span class="tg">${esc(p.tag)}</span></div>`;
+const postCov=p=>`<div class="cov${p.img?" has-img":""}"><div class="g" style="background:${coverBg(p.c)}"></div><div class="gr"></div>${p.cover?`<img class="cf" src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">`:""}${p.img?`<span class="ci"><img src="${esc(p.img)}" alt="${esc(p.imgAlt||"")}" loading="lazy" decoding="async"></span>`:""}</div>`;
 let bfilter="All";
 function renderBlogs(){
-  const tags=["All",...new Set(POSTS.map(p=>p.tag))];
-  $("#btabs").innerHTML=tags.map(t=>`<button type="button" class="tab" data-t="${esc(t)}" aria-pressed="${t===bfilter}">${esc(t)}</button>`).join("");
-  $$("#btabs .tab").forEach(b=>b.addEventListener("click",()=>{ bfilter=b.dataset.t; renderBlogs(); if(current==="blogs") buildRail(); }));
+  /* Topic tags and filter tabs removed by request; p.tag stays in the data for later */
+  const bt=$("#btabs"); if(bt){ bt.innerHTML=""; bt.hidden=true; }
   const list=bfilter==="All"?POSTS:POSTS.filter(p=>p.tag===bfilter);
   $("#bgrid").innerHTML=list.map((p,i)=>`<button type="button" class="post ${i===0&&bfilter==="All"?"feat":""}" data-i="${POSTS.indexOf(p)}" data-rail="${esc(p.t)}">${postCov(p)}<div class="bd"><span class="meta">${p.soon?"Coming soon":esc(p.date)}</span><h3>${esc(p.t)}</h3><p>${esc(p.ex)}</p></div></button>`).join("");
   $$("#bgrid .post").forEach(b=>b.addEventListener("click",()=>openPost(+b.dataset.i,b)));
@@ -394,7 +393,7 @@ const blk=x=>typeof x==="string"?`<p>${esc(x)}</p>`:x.h?`<h3 class="rh">${esc(x.
 function openPost(i,from){
   const p=POSTS[i];
   const paras=p.soon?`<p>${esc(p.ex)}</p><p style="color:var(--muted-fg)">This case study is being written. Check back soon.</p>`:(p.body||[p.ex]).map(blk).join("");
-  openReader({cov:postCov(p),meta:`${esc(p.tag)} · ${p.soon?"Coming soon":esc(p.date)}`,title:p.t,paras,back:"Back to blogs",from});
+  openReader({cov:postCov(p),meta:p.soon?"Coming soon":esc(p.date),title:p.t,paras,back:"Back to blogs",from});
 }
 function openProject(id,from){
   const p=PROJECTS.find(x=>x.id===id); if(!p) return;
