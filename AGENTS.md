@@ -130,7 +130,15 @@ The first post is the featured card. `body` blocks:
 | `{note:"text"}` | A highlighted box (helplines, disclaimers) |
 | `{src:[["Title","url"], …]}` | A numbered sources list (always add one for factual posts) |
 
-Blog voice: first person, simple enough for a 10th-class student, with facts sourced and linked. Cards show the date only (no read time).
+**Blog rules (from the owner; follow them for every post):**
+- First person ("I"), in Rohit's voice.
+- Very simple English, the way a 10th-class student would write and understand it. Short sentences; explain every term in plain words, with an everyday comparison.
+- Explain concepts in detail, not just name them: what it is, why it happens, an example.
+- Tell it as a story. Paragraphs must connect: each section picks up a thread from the one before (a recurring character, a question, a moment), so the post reads as one journey, not a list of facts.
+- Never invent personal experiences for Rohit. For a story, use a clearly labelled composite character ("she's a mix of many people I know").
+- Facts must be real and sourced; end factual posts with a `{src:[...]}` list. Skip ads and sponsor segments from any source material.
+- Paraphrase source material in your own words; never copy book or video text.
+- Cards show the date only (no read time).
 Put post images in `blogs/`.
 
 ### An experiment
