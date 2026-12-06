@@ -138,7 +138,7 @@ The first post is the featured card. `body` blocks:
 - Never invent personal experiences for Rohit. For a story, use a clearly labelled composite character ("she's a mix of many people I know").
 - Facts must be real and sourced; end factual posts with a `{src:[...]}` list. Skip ads and sponsor segments from any source material.
 - Paraphrase source material in your own words; never copy book or video text.
-- Cards show the date only (no read time).
+- Cards show the date only (no read time). Card format: `t` is just the topic name ("Jakob's Law", "AI psychosis"); `ex` is ONE short, simple line, usually starting with "Why" or "How" ("Why your product should feel familiar"). No long descriptions, no topic tags on cards.
 Put post images in `blogs/`.
 
 ### An experiment
