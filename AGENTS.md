@@ -98,7 +98,7 @@ Every section looks like this. Copy it; don't restyle it.
   corner lets you exit. `?preview=off` turns it off. It's remembered only in that browser, so
   visitors never see drafts.
 
-Current drafts: the Spotify Redesign and Specter projects; the Jab We Met and HIMYM artworks;
+Current drafts: the Resume page (the CV is offered as Download/View buttons at the top of About); the Spotify Redesign and Specter projects; the Jab We Met and HIMYM artworks;
 the "What product management actually is" post; and the Notepad and Rubik's cube experiments.
 
 ## How to add things

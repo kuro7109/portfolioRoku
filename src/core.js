@@ -53,7 +53,7 @@ function hydrateIcons(rootEl=document){ $$("i[data-ic]",rootEl).forEach(i=>{ con
 /* ---------- Drafts ----------
    Work in progress stays in the code but off the live site.
    To publish a page, take it out of DRAFT_PAGES. To publish a project or an artwork, delete its draft:true. */
-const DRAFT_PAGES=[];
+const DRAFT_PAGES=["resume"]; /* Resume page kept for later; the CV lives as buttons at the top of About */
 /* Preview mode: open the site with ?preview to see every draft (pages, projects, artworks,
    posts, experiments) plus outlines of the empty reserved sections. ?preview=off turns it off.
    It is remembered in this browser only, so visitors never see drafts. */

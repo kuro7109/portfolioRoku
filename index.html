@@ -261,6 +261,7 @@ body.leaving #app,body.leaving .frame:has(> #contact){opacity:0;transform:transl
 .pwrap img{width:100%;height:auto;transform-origin:50% 90%;will-change:transform;user-select:none;-webkit-user-drag:none}
 .cv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .cv-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.about-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap}.about-top .h2{margin-bottom:0}.about-top+.ask-inline{margin-top:28px}
 .cv-open{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:999px;font-size:17px;font-weight:500;color:var(--fg);transition:transform .3s var(--ease-out)}
 .cv-open:hover{transform:translateY(-1px)}.cv-open svg{width:16px;height:16px}
 .cv-sheet{position:relative;margin:28px auto 0;max-width:860px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px -30px rgba(0,0,0,.55),0 0 0 1px var(--border)}
@@ -1166,7 +1167,8 @@ html.cur-on :is(input,textarea,select,[contenteditable]){cursor:text!important}
   <div class="frame">
     <section class="sec ptop" data-rail="Ask" aria-labelledby="a-h">
       <p class="kick"><b>About</b> Rohit Kumawat</p>
-      <h2 class="h2" id="a-h">Design you barely notice, <em>because it just works</em></h2>
+      <div class="about-top"><h2 class="h2" id="a-h">Design you barely notice, <em>because it just works</em></h2>
+        <div class="cv-acts" aria-label="Resume"><a class="metal" href="resume/Rohit_Kumawat_CV.pdf" download="Rohit_Kumawat_CV.pdf"><span class="rim"></span><span class="core"></span><span class="sheen"></span>Download resume <i data-ic="down"></i></a><a class="cv-open glass" href="resume/Rohit_Kumawat_CV.pdf" target="_blank" rel="noopener">View resume <i data-ic="ne"></i></a></div></div>
       <form class="ask-inline glass" id="askInline" autocomplete="off"><label class="sr" for="askQ">Ask me anything about Rohit</label><input id="askQ" placeholder="Ask me anything..."><button type="submit" aria-label="Ask"><i data-ic="up"></i></button></form>
       <div class="ask-sugs" id="askSugs"></div>
       <div class="ask-out" id="askOut" aria-live="polite"></div>
@@ -1413,7 +1415,7 @@ function hydrateIcons(rootEl=document){ $$("i[data-ic]",rootEl).forEach(i=>{ con
 /* ---------- Drafts ----------
    Work in progress stays in the code but off the live site.
    To publish a page, take it out of DRAFT_PAGES. To publish a project or an artwork, delete its draft:true. */
-const DRAFT_PAGES=[];
+const DRAFT_PAGES=["resume"]; /* Resume page kept for later; the CV lives as buttons at the top of About */
 /* Preview mode: open the site with ?preview to see every draft (pages, projects, artworks,
    posts, experiments) plus outlines of the empty reserved sections. ?preview=off turns it off.
    It is remembered in this browser only, so visitors never see drafts. */
