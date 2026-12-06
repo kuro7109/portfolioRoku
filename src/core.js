@@ -53,7 +53,7 @@ function hydrateIcons(rootEl=document){ $$("i[data-ic]",rootEl).forEach(i=>{ con
 /* ---------- Drafts ----------
    Work in progress stays in the code but off the live site.
    To publish a page, take it out of DRAFT_PAGES. To publish a project or an artwork, delete its draft:true. */
-const DRAFT_PAGES=["blogs"];
+const DRAFT_PAGES=[];
 const PROJECTS=[
  {id:"gutly",cs:{dir:"case-studies/gutly",w:1440,h:Array(16).fill(810),deck:true},live:"https://gutlybyrohitkumawat.vercel.app",n:"Gutly",type:"Product Design / Interaction Design",f:["product","uiux"],yr:"2026",client:"Self-initiated",c:["#34d399","#a7f3d0","#0f2e22"],d:"An AI app that lets people log meals and digestive symptoms to surface gut-health patterns and personal insights. The work focused on user journeys and taking the friction out of food logging."},
  {id:"inlens",cs:{dir:"case-studies/inlens",w:1440,h:Array(17).fill(810),deck:true},live:"https://inlensbyrohitkumawat-tan.vercel.app/#welcome",n:"InLens",type:"AI Product / Product Design",f:["product","uiux"],yr:"2026",client:"Self-initiated",c:["#3b82f6","#93c5fd","#0b1630"],d:"An AI agent that turns raw user-interview transcripts into clustered insights, a crisp summary and an inbox-ready brief. Filter the noise, amplify user truth. Built with n8n, OpenAI GPT, Whisper and the Outlook API."},
