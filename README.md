@@ -13,7 +13,7 @@ Everything is assembled from `src/`; run `sh build.sh` after any change to regen
 **Before adding anything, read [AGENTS.md](AGENTS.md).** It covers the file map, design tokens, the
 section pattern, how to add projects, artworks, posts and experiments, the reserved sections that
 are already built but hidden (Kind words, Now, Honours, Featured & talks), the full-screen app
-window reserved for the Notepad and Rubik's cube, drafts, and preview mode (`?preview`).
+window with the Notepad (src/notepad.js) and a slot reserved for the Rubik's cube, drafts, and preview mode (`?preview`).
 
 ## Fonts
 TikTok Sans, IBM Plex Mono and Reenie Beanie, all under the SIL Open Font License, in `fonts/`.

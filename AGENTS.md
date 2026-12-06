@@ -8,7 +8,7 @@ exist, and you should never need to design a new section from scratch.
 
 1. **Edit `src/`, never `index.html` directly.** `index.html` is generated. After any change run
    `sh build.sh`, which concatenates the parts in this order:
-   `head.html, body.html, core.js, app.js, globe.js, app2.js, future.js, end.html`.
+   `head.html, body.html, core.js, app.js, globe.js, app2.js, future.js, notepad.js, end.html`.
 2. **Content is data.** Projects, artworks, posts, experiments, journey, honours and the reserved
    sections are arrays near the top of `src/core.js` or in `src/app2.js`. Add an entry and the
    page renders it. Don't hand-write card HTML.
@@ -36,6 +36,7 @@ A single static page with no framework and no build tooling beyond `build.sh`. I
 | `src/globe.js` | The revolving skills network on Home |
 | `src/app2.js` | Experiments (`EXPS`), arts, about, chat, blogs (`POSTS`), book a call, footer |
 | `src/future.js` | Reserved sections, auto section numbers, the app window (`APPS`), the preview badge |
+| `src/notepad.js` | The Notepad app (`APPS.notepad`): spray pen, marker, eraser, select, paper, JPEG/PDF export |
 | `src/end.html` | Closing `</script></body></html>` |
 
 Helpers available everywhere: `$(sel)`, `$$(sel, root)`, `esc(text)` (always escape data put
@@ -99,7 +100,7 @@ Every section looks like this. Copy it; don't restyle it.
   visitors never see drafts.
 
 Current drafts: the Resume page (the CV is offered as Download/View buttons at the top of About); the Spotify Redesign and Specter projects; the Jab We Met and HIMYM artworks;
-the "What product management actually is" post; and the Notepad and Rubik's cube experiments.
+the "Product management" post; and the Rubik's cube experiment.
 
 ## How to add things
 
@@ -147,8 +148,7 @@ then list its id in `EXP_HOME` and/or `EXP_ALL` (just below `EXPS`), in display 
 previews (canvas animations) are wired per id in the `$$(".exp").forEach(...)` block.
 
 ### A full-screen tool or game (the app window)
-For anything bigger than a card, such as the **Notepad** and **Rubik's cube** that are already
-reserved:
+For anything bigger than a card, such as the **Notepad** (built) and the **Rubik's cube** (reserved):
 
 1. Keep the card in `EXPS` with a button `data-app="<id>"` (both reserved cards already have one).
 2. In `src/future.js` (or a new file added to `build.sh` before `end.html`), register:
@@ -165,10 +165,13 @@ APPS.notepad={ title:"Notepad", mount(body, tools, close){
    shows "Coming soon", so the card can never break.
 
 Specs the owner asked for:
-- **Notepad**: drawing with custom pens and tools (pen, brush or marker, highlighter, eraser,
-  colours, stroke sizes, undo and redo, clear), exportable to **PDF and JPEG in different sizes**
-  (for example A4, A5, square, 16:9 and the screen size). Render to a canvas at the chosen size; build the PDF
-  with jsPDF from cdnjs, pinned to an exact version.
+- **Notepad** (built, `src/notepad.js`): spray pen (P), marker (M), eraser (E), select (S), 10 colours plus
+  a colour picker, size slider (`[` `]`), undo/redo (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z), clear, and paper (plain, ruled,
+  dotted; light or dark). Strokes are stored as vectors (spray dots included) in `S.strokes`, so exports are redrawn
+  sharply at any size. Export: whole page or the selected box, as JPEG or PDF, in shapes Original, A4, A4 landscape,
+  A5, 1:1, 4:5, 16:9, 9:16, at Small 1080 / Medium 2160 / Large 3840 px on the long side. The PDF comes from a tiny
+  built-in writer (one page, one JPEG), so there is no library to load. To add a tool, add it to `TOOLS`, `SIZES`,
+  `renderStrokes` and the pointer handlers.
 - **Rubik's cube**: a 3D cube you can turn with mouse or touch and the keyboard, with scramble,
   solve or reset, a move counter and a timer. CSS 3D or three.js from cdnjs, pinned to an exact version.
 
@@ -233,5 +236,4 @@ command. GitHub Pages also works. The claude.ai artifact preview blocks file dow
 resume's Download button only works on the real host.
 
 ## Still to build (the owner wants reminding)
-- Notepad with a custom pen and tools, exporting to PDF and JPEG in different sizes (reserved: `notepad`)
 - Rubik's cube game (reserved: `rubik`)

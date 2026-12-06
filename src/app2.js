@@ -163,6 +163,11 @@ function confetti(from){
 })();
 
 /* ---------- Experiments (built per card, so the same demo can live on two pages) ---------- */
+/* A spray-paint squiggle for the Notepad card (same dots every load, from a fixed seed). */
+function sprayPreview(){ let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647; let d="";
+  for(let i=0;i<520;i++){ const t=rnd(), x=14+t*192, y=66-28*Math.sin(t*6.2)*Math.cos(t*2.1), a=rnd()*6.2832, g=Math.abs((rnd()+rnd()+rnd()-1.5))*9;
+    d+=`<circle cx="${(x+Math.cos(a)*g).toFixed(1)}" cy="${(y+Math.sin(a)*g).toFixed(1)}" r="${(.5+rnd()*.9).toFixed(2)}"/>`; }
+  return `<svg viewBox="0 0 220 120" fill="currentColor">${d}<path d="M14 104h192" stroke="currentColor" stroke-width="1" opacity=".25"/></svg>`; }
 const EXPS={
  mask:{t:"Face Mask Detection",tag:"AI/ML",big:true,d:"A computer-vision model that checks whether a face is wearing a mask. Try it live in the browser.",
    stage:`<div class="stage mask"><video src="experiments/facemask.mp4" poster="experiments/facemask-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true" width="540" height="380"></video></div>`,
@@ -184,8 +189,8 @@ const EXPS={
    stage:`<div class="stage st3"><div class="tt"><div class="f1">RO</div><div class="f2">KU</div><div class="f3">R'</div><div class="f4">08</div><div class="f5"></div><div class="f6"></div></div></div>`,cta:`<button type="button" class="btn" data-spin>Spin it</button>`},
  /* Reserved apps: built as full-screen tools in the app window (src/future.js, APPS).
     Remove draft:true once APPS.<id> exists. */
- notepad:{t:"Notepad",tag:"Tool",draft:true,app:true,d:"A sketch pad with custom pens, brushes and an eraser. Export your page as a PDF or JPEG in the size you need.",
-   stage:`<div class="stage soon note-prev" aria-hidden="true"><svg viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 86c22-38 40-52 58-40s20 34 44 18 34-46 52-30 22 30 38 20" opacity=".9"/><path d="M14 104h192" stroke-width="1" opacity=".25"/></svg><span class="nib">${svg("pen")}</span></div>`,
+ notepad:{t:"Notepad",tag:"Tool",app:true,d:"A sketch pad with a spray pen, a marker and an eraser. Select any part and export it as a JPEG or PDF, in the shape and size you need.",
+   stage:`<div class="stage soon note-prev" aria-hidden="true">${sprayPreview()}<span class="nib">${svg("brush")}</span></div>`,
    cta:`<button type="button" class="btn pri" data-app="notepad">Open Notepad</button>`},
  rubik:{t:"Rubik's Cube",tag:"Game",draft:true,app:true,d:"A 3D Rubik's cube you can turn, scramble and solve, with a move counter and timer.",
    stage:`<div class="stage soon rubik-prev" aria-hidden="true"><div class="rk3">${["#e11d48","#f59e0b","#10b981","#3b82f6","#f8fafc","#facc15","#3b82f6","#e11d48","#10b981"].map(c=>`<i style="background:${c}"></i>`).join("")}</div></div>`,
