@@ -16,6 +16,17 @@
   fill("now",NOW,list=>{ $("#nowList").innerHTML=list.map(n=>`<li class="rv"><b>${esc(n.t)}</b><span>${esc(n.d||"")}</span></li>`).join(""); if(NOW_UPDATED) $("#nowUp").textContent=`Updated ${NOW_UPDATED}`; },"NOW");
   fill("honours",HONOURS.filter(h=>!/xyz/i.test(h.res||"")),list=>{ $("#honours").innerHTML=list.map(h=>`<div class="rowi rv"><b>${esc(h.t)}</b><span class="co">${esc(h.org)}</span><span>${esc(h.res)}</span><span class="y">${esc(h.y)}</span></div>`).join(""); },"HONOURS");
   fill("featured",FEATURED,list=>{ $("#featured").innerHTML=list.map(f=>{ const inner=`<b>${esc(f.t)}</b><span class="co">${esc(f.org)}</span><span>${esc(f.kind||"")}</span><span class="y">${esc(f.y||"")}</span>`; return f.url?`<a class="rowi rv" href="${esc(f.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="rowi rv">${inner}</div>`; }).join(""); },"FEATURED");
+  const rowsOf=(list,cells)=>list.map(x=>{ const inner=cells(x); return x.url?`<a class="rowi rv" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="rowi rv">${inner}</div>`; }).join("");
+  const row4=(a,b,c,d)=>`<b>${esc(a||"")}</b><span class="co">${esc(b||"")}</span><span>${esc(c||"")}</span><span class="y">${esc(d||"")}</span>`;
+  fill("writing",HOME_WRITING?POSTS.slice(0,3):[],list=>{ $("#latestWriting").innerHTML=list.map(p=>`<a class="post rv" href="#blogs" data-post="${POSTS.indexOf(p)}">${postCov(p)}<div class="bd"><span class="meta">${esc(p.date)}</span><h3>${esc(p.t)}</h3><p>${esc(p.ex)}</p></div></a>`).join("");
+    $("#latestWriting").addEventListener("click",e=>{ const a=e.target.closest("[data-post]"); if(!a) return; e.preventDefault(); openPost(+a.dataset.post,a); }); },"HOME_WRITING = true");
+  fill("process",PROCESS,list=>{ $("#processList").innerHTML=list.map((p,i)=>`<li class="rv"><span class="pn">${String(i+1).padStart(2,"0")}</span><b>${esc(p.t)}</b><p>${esc(p.d||"")}</p></li>`).join(""); },"PROCESS");
+  fill("wip",WIP,list=>{ $("#wipList").innerHTML=rowsOf(list,w=>row4(w.t,w.d,"In progress",w.y)); },"WIP");
+  fill("lab",LAB,list=>{ $("#labList").innerHTML=rowsOf(list,l=>row4(l.t,l.d,l.status,l.y)); },"LAB");
+  fill("shows",SHOWS,list=>{ $("#showsList").innerHTML=rowsOf(list,s=>row4(s.t,s.org,s.kind,s.y)); },"SHOWS");
+  fill("books",BOOKS,list=>{ $("#bookList").innerHTML=list.map(b=>{ const inner=`<span class="bk-sp" aria-hidden="true"></span><b>${esc(b.t)}</b><small>${esc(b.a||"")}</small>${b.note?`<p>${esc(b.note)}</p>`:""}`; return b.url?`<a class="bk rv" href="${esc(b.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="bk rv">${inner}</div>`; }).join(""); },"BOOKS");
+  fill("certs",CERTS,list=>{ $("#certList").innerHTML=rowsOf(list,c=>row4(c.t,c.org,"Certificate",c.y)); },"CERTS");
+  fill("faq",FAQ,list=>{ $("#faqList").innerHTML=list.map(f=>`<details class="fq rv"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(""); },"FAQ");
   hydrateIcons();
   if(typeof rvIO!=="undefined") $$(".slot .rv").forEach(el=>rvIO.observe(el));
 })();

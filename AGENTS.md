@@ -130,7 +130,7 @@ The first post is the featured card. `body` blocks:
 | `{note:"text"}` | A highlighted box (helplines, disclaimers) |
 | `{src:[["Title","url"], …]}` | A numbered sources list (always add one for factual posts) |
 
-Blog voice: first person, simple enough for a 10th-class student, with facts sourced and linked.
+Blog voice: first person, simple enough for a 10th-class student, with facts sourced and linked. Cards show the date only (no read time).
 Put post images in `blogs/`.
 
 ### An experiment
@@ -165,14 +165,37 @@ Specs the owner asked for:
   solve or reset, a move counter and a timer. CSS 3D or three.js from cdnjs, pinned to an exact version.
 
 ### Reserved sections (built, hidden until they have content)
-Fill these lists in `core.js` and the section appears in its place, numbered automatically:
+Every page has at least one. Fill the list in `core.js` and the section appears in its place,
+numbered automatically. Use `?preview` to see where each one sits.
 
-| List | Where it appears | Entry shape |
-| --- | --- | --- |
-| `KIND_WORDS` | Home, after Experiments | `{q:"quote", n:"Name", r:"Role, Company", url?}` (real, attributed quotes only) |
-| `NOW` and `NOW_UPDATED` | About, after the intro | `{t:"title", d:"one line"}`; `NOW_UPDATED:"Jan 2027"` |
-| `HONOURS` | About, after Journey | `{t, org, res, y}`; an entry shows once `res` no longer contains "xyz" |
-| `FEATURED` | About, after Honours | `{t, org, kind:"Talk"|"Article"|"Podcast"|"Workshop", y, url?}` |
+| Page | Section | List in core.js | Entry shape |
+| --- | --- | --- | --- |
+| Home | Kind words (after Experiments) | `KIND_WORDS` | `{q:"quote", n:"Name", r:"Role, Company", url?}` (real, attributed quotes only) |
+| Home | Writing (latest 3 posts) | `HOME_WRITING` | `true` to show; uses `POSTS` |
+| Work | Process | `PROCESS` | `{t:"step", d:"one or two lines"}` in order |
+| Work | In progress | `WIP` | `{t, d, y, url?}` |
+| Experiments | Lab notes | `LAB` | `{t, d, status:"Exploring"\|"Building"\|"Paused", y?}` |
+| Arts | Exhibitions | `SHOWS` | `{t, org, kind:"Exhibition"\|"Print"\|"Commission", y, url?}` |
+| Blogs | Bookshelf | `BOOKS` | `{t:"title", a:"author", note?, url?}` |
+| About | Now | `NOW` and `NOW_UPDATED` | `{t, d}`; `NOW_UPDATED:"Jan 2027"` |
+| About | Honours | `HONOURS` | `{t, org, res, y}`; an entry shows once `res` no longer contains "xyz" |
+| About | Featured & talks | `FEATURED` | `{t, org, kind:"Talk"\|"Article"\|"Podcast"\|"Workshop", y, url?}` |
+| Resume | Certifications | `CERTS` | `{t, org, y, url?}` |
+| Book a call | FAQ | `FAQ` | `{q, a}` (renders as an accordion) |
+
+To add another reserved section anywhere: copy a `<div class="slot" data-slot="key" hidden>…</div>`
+block in `body.html`, add its list to `core.js`, and add one `fill("key", LIST, render, "LIST")`
+line in `future.js`.
+
+### Arts: collections and photostories
+- `ART_SETS` holds the collections. The hub lays out any number on one screen (2 columns up to
+  4, then 3 columns; a short last row stretches), so a fifth collection needs only a new entry:
+  `{k:"key", t:"Title", items:[...], peek?:[3 titles]}`.
+- A **photostory** is a folder inside a collection: add it to that set's `stories:[...]` as
+  `{k:"key", t:"Title", d:"one-line story", peek:[3 titles], items:[{src,w,h,t,cap?}, ...]}`. It
+  gets its own fly-through at `#arts/<key>`, a folder card under the collection title, a card in
+  "Keep exploring", and a back button to its collection. Keep the frames in story order in their own
+  folder, for example `lens/back-to-the-strings/`. Mark a story `draft:true` to hide it.
 
 ### A new page
 1. Add `<div class="page" data-page="name" hidden><div class="frame"><section class="sec ptop" data-rail="…">…</section></div></div>`

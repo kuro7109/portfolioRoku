@@ -22,13 +22,22 @@ function confetti(from){
 (function(){
   const hub=$("#artHub"), grid=$("#ahGrid"), back=$("#artBack"), next=$("#artNext"), nextGrid=$("#artNextGrid");
   const track=$("#artTrack"), world=$("#artWorld"), stage=$("#artStage"), box=$("#artBox"); if(!track||!hub) return;
-  const pad=i=>String(i).padStart(2,"0"), byKey=k=>ART_SETS.find(x=>x.k===k);
+  const pad=i=>String(i).padStart(2,"0");
+  /* collections plus their photostories (folders), each reachable at #arts/<k> */
+  const ALL=[...ART_SETS,...ART_SETS.flatMap(s=>(s.stories||[]).filter(live).map(st=>({...st,parent:s.k,parentT:s.t})))];
+  const byKey=k=>ALL.find(x=>x.k===k);
   const PH=[.72,1.33,.7,1.14,.7,1.42,.73,.7,.69]; /* width / height of the placeholder canvases */
   const SPOT=[[-.27,-.05],[.26,.09],[-.13,.15],[.3,-.12],[-.31,.12],[.1,-.15],[-.21,-.14],[.27,.15],[.02,.05],[-.29,0],[.21,-.05],[-.08,-.17],[.32,.03],[-.18,.17],[.13,.16]];
   const zone=(set,n,wide)=>{ const it=(set.peek?set.peek.map(t=>set.items.find(a=>a.t===t)).filter(Boolean):set.items.filter(a=>a.src).slice(0,3)).reverse();
     const peek=it.length?it.map(a=>`<span><img src="${esc(a.src)}"${a.pos?` style="object-position:${esc(a.pos)}"`:""} alt="" loading="lazy" decoding="async"></span>`).join(""):'<span class="ph"></span><span class="ph"></span><span class="ph"></span>';
-    return `<button type="button" class="ah-z${wide?" wide":""}" data-set="${set.k}" aria-label="Open ${esc(set.t)}"><span class="ah-n">${pad(n)}</span><span class="ah-c">${set.items.length?"":"Coming soon"}</span><span class="ah-peek" aria-hidden="true">${peek}</span><h2>${esc(set.t)}</h2></button>`; };
-  grid.innerHTML=ART_SETS.map((s,i)=>zone(s,i+1,false)).join("");
+    return `<button type="button" class="ah-z${wide?" wide":""}" data-set="${set.k}" aria-label="Open ${esc(set.t)}"><span class="ah-n">${typeof n==="number"?pad(n):esc(n)}</span><span class="ah-c">${set.items.length?"":"Coming soon"}</span><span class="ah-peek" aria-hidden="true">${peek}</span><h2>${esc(set.t)}</h2></button>`; };
+  /* Lay out any number of collections on one screen: up to 4 in two columns, then three columns.
+     A short last row stretches its last zone across the empty cells. Used for the hub and for
+     "Keep exploring" at the end of a collection (which allows up to 4 side by side). */
+  const layout=(g,n,maxRow)=>{ const cols=n<=2?n:n<=maxRow&&maxRow>=n?n:n<=4?2:3, rows=Math.ceil(n/cols), gap=cols*rows-n;
+    g.style.setProperty("--cols",cols); g.style.setProperty("--rows",rows); g.style.setProperty("--n",n); g.classList.toggle("c3",cols>=3); if(g===grid) hub.classList.toggle("many",rows>2);
+    const zs=[...g.children]; zs.forEach(z=>z.style.removeProperty("--span")); if(gap&&zs.length) zs[zs.length-1].style.setProperty("--span",gap+1); };
+  grid.innerHTML=ART_SETS.map((s,i)=>zone(s,i+1,false)).join(""); layout(grid,ART_SETS.length,2);
   const title=$("#artTitle"), end=$("#artEnd"), bar=$("#artBar"), now=$("#artNow");
   let items=[], real=[], N=0, cards=[], SLOTS=1, active=null;
   const P=900, G=1000, LEAD=.55;
@@ -51,7 +60,7 @@ function confetti(from){
     if(!active||e.deltaY>=0||scrollY>0||box.open) { if(e.deltaY>0) up=0; return; }
     if(performance.now()-topAt<250) return; /* let a fling settle at the top before it counts */
     clearTimeout(upT); up-=e.deltaY; upT=setTimeout(()=>up=0,260);
-    if(up>120){ up=0; haptic("light"); location.hash="#arts"; }
+    if(up>120){ up=0; haptic("light"); const s=byKey(active); location.hash=s&&s.parent?"#arts/"+s.parent:"#arts"; }
   },{passive:true});
 
   function show(k){
@@ -59,15 +68,25 @@ function confetti(from){
     active=set?set.k:null; hub.hidden=!!set; back.hidden=!set; track.hidden=!set; next.hidden=!set;
     if(!set){ window.artStops=null; hub.classList.remove("art-enter"); void hub.offsetWidth; hub.classList.add("art-enter"); return; }
     load(set);
-    nextGrid.innerHTML=ART_SETS.filter(x=>x.k!==set.k).map(x=>zone(x,ART_SETS.indexOf(x)+1,false)).join("");
+    /* back goes up one level: a photostory returns to its collection, a collection to the hub */
+    back.href=set.parent?"#arts/"+set.parent:"#arts"; back.lastChild.textContent=set.parent?set.parentT:"All artworks";
+    /* end of the page: this collection's photostories first, then the other collections */
+    const nextList=set.parent?[[byKey(set.parent),ART_SETS.findIndex(x=>x.k===set.parent)+1],...ART_SETS.filter(x=>x.k!==set.parent).map(x=>[x,ART_SETS.indexOf(x)+1])]
+      :[...(set.stories||[]).filter(live).map(st=>[byKey(st.k),"Photostory"]),...ART_SETS.filter(x=>x.k!==set.k).map(x=>[x,ART_SETS.indexOf(x)+1])];
+    nextGrid.innerHTML=nextList.map(([x,n])=>zone(x,n,false)).join(""); layout(nextGrid,nextList.length,4);
     track.classList.remove("art-enter"); void track.offsetWidth; track.classList.add("art-enter");
   }
   function load(set){
     real=set.items.filter(a=>a.src);
     items=real.length?real.map(a=>({...a,ar:a.w&&a.h?a.w/a.h:.75})):PH.map(ar=>({ar})); N=items.length; SLOTS=N+LEAD+.9;
     track.style.setProperty("--n",N);
-    $("#a-h").innerHTML=`${esc(set.t)}<span>.</span>`; title.querySelector(".art-aside").hidden=true;
-    title.querySelector(".kick").innerHTML=`<span class="adot" aria-hidden="true"></span><b>Arts</b> ${esc(set.t)}`;
+    $("#a-h").innerHTML=`${esc(set.t)}<span>.</span>`;
+    const aside=title.querySelector(".art-aside"); aside.hidden=!set.d; aside.textContent=set.d||"";
+    title.querySelector(".kick").innerHTML=set.parent?`<span class="adot" aria-hidden="true"></span><b>${esc(set.parentT)}</b> Photostory`:`<span class="adot" aria-hidden="true"></span><b>Arts</b> ${esc(set.t)}`;
+    title.querySelector(".art-folders")?.remove();
+    const st=(set.stories||[]).filter(live);
+    if(st.length) title.insertAdjacentHTML("beforeend",`<div class="art-folders">${st.map(s=>{ const th=(s.peek||[]).map(t=>s.items.find(a=>a.t===t)).filter(Boolean).slice(0,3);
+      return `<a class="art-folder" href="#arts/${esc(s.k)}"><span class="af-th" aria-hidden="true">${th.map(a=>`<img src="${esc(a.src)}" alt="" loading="lazy" decoding="async">`).join("")}</span><span class="af-tx"><small>Photostory · ${s.items.length} frames</small><b>${esc(s.t)}</b></span>${svg("arrow")}</a>`; }).join("")}</div>`);
     $("#artCount").textContent=real.length?"":"Coming soon";
     $("#artEndT").textContent=real.length?"That's this collection, for now.":"Pieces are on their way.";
     $$(".art-c",world).forEach(c=>c.remove());
@@ -352,7 +371,7 @@ function renderBlogs(){
   $("#btabs").innerHTML=tags.map(t=>`<button type="button" class="tab" data-t="${esc(t)}" aria-pressed="${t===bfilter}">${esc(t)}</button>`).join("");
   $$("#btabs .tab").forEach(b=>b.addEventListener("click",()=>{ bfilter=b.dataset.t; renderBlogs(); if(current==="blogs") buildRail(); }));
   const list=bfilter==="All"?POSTS:POSTS.filter(p=>p.tag===bfilter);
-  $("#bgrid").innerHTML=list.map((p,i)=>`<button type="button" class="post ${i===0&&bfilter==="All"?"feat":""}" data-i="${POSTS.indexOf(p)}" data-rail="${esc(p.t)}">${postCov(p)}<div class="bd"><span class="meta">${p.soon?"Coming soon":`${esc(p.date)} · ${p.min} min read`}</span><h3>${esc(p.t)}</h3><p>${esc(p.ex)}</p></div></button>`).join("");
+  $("#bgrid").innerHTML=list.map((p,i)=>`<button type="button" class="post ${i===0&&bfilter==="All"?"feat":""}" data-i="${POSTS.indexOf(p)}" data-rail="${esc(p.t)}">${postCov(p)}<div class="bd"><span class="meta">${p.soon?"Coming soon":esc(p.date)}</span><h3>${esc(p.t)}</h3><p>${esc(p.ex)}</p></div></button>`).join("");
   $$("#bgrid .post").forEach(b=>b.addEventListener("click",()=>openPost(+b.dataset.i,b)));
 }
 let readerEl=null, readerFrom=null;
@@ -366,7 +385,7 @@ const blk=x=>typeof x==="string"?`<p>${esc(x)}</p>`:x.h?`<h3 class="rh">${esc(x.
 function openPost(i,from){
   const p=POSTS[i];
   const paras=p.soon?`<p>${esc(p.ex)}</p><p style="color:var(--muted-fg)">This case study is being written. Check back soon.</p>`:(p.body||[p.ex]).map(blk).join("");
-  openReader({cov:postCov(p),meta:`${esc(p.tag)} · ${p.soon?"Coming soon":`${esc(p.date)} · ${p.min} min read`}`,title:p.t,paras,back:"Back to blogs",from});
+  openReader({cov:postCov(p),meta:`${esc(p.tag)} · ${p.soon?"Coming soon":esc(p.date)}`,title:p.t,paras,back:"Back to blogs",from});
 }
 function openProject(id,from){
   const p=PROJECTS.find(x=>x.id===id); if(!p) return;

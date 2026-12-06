@@ -96,6 +96,16 @@
       <div class="net" id="net"><canvas id="netCv" role="img" aria-label="A rotating network of Rohit's skills: product design, product management, branding, research, AI tools and machine learning, each linked to the tools and methods behind it"></canvas></div>
     </section>
   </div>
+  <!-- RESERVED: Latest writing. Shows the newest posts once HOME_WRITING is true in src/core.js. -->
+  <div class="slot" data-slot="writing" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Writing" aria-labelledby="writing-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Writing</p><h2 class="h2" id="writing-h">Latest <em>from the blog</em></h2></div></div>
+      <div class="bgrid lw" id="latestWriting"></div>
+    </section>
+  </div>
+  </div>
 </div>
 
 <!-- WORK -->
@@ -113,6 +123,26 @@
       <div class="works v-deck" id="works"></div>
     </section>
   </div>
+  <!-- RESERVED: Process. Fills from PROCESS in src/core.js. -->
+  <div class="slot" data-slot="process" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Process" aria-labelledby="process-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Process</p><h2 class="h2" id="process-h">How I take a product <em>from brief to launch</em></h2></div></div>
+      <ol class="proc" id="processList"></ol>
+    </section>
+  </div>
+  </div>
+  <!-- RESERVED: In progress. Fills from WIP in src/core.js. -->
+  <div class="slot" data-slot="wip" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="In progress" aria-labelledby="wip-h">
+      <div class="shead"><div><p class="kick"><b>00</b> In progress</p><h2 class="h2" id="wip-h">What I'm building <em>right now</em></h2></div></div>
+      <div class="rows" id="wipList"></div>
+    </section>
+  </div>
+  </div>
 </div>
 
 <!-- EXPERIMENTS -->
@@ -122,6 +152,16 @@
       <div class="shead"><div><p class="kick"><b>Experiments</b> Playground</p><h2 class="h2" id="e-h">Small things, <em>I like to play with</em></h2><p class="lead">Games and interface pieces made for fun. Some are full builds, some are a single interaction done well.</p></div></div>
       <div class="egrid elist" id="allExp"></div>
     </section>
+  </div>
+  <!-- RESERVED: Lab notes: experiments being explored. Fills from LAB in src/core.js. -->
+  <div class="slot" data-slot="lab" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Lab notes" aria-labelledby="lab-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Lab notes</p><h2 class="h2" id="lab-h">Ideas <em>on the workbench</em></h2></div></div>
+      <div class="rows" id="labList"></div>
+    </section>
+  </div>
   </div>
 </div>
 
@@ -156,6 +196,16 @@
     <figure><img alt=""><figcaption><span class="ab-t"></span><span class="ab-n"></span></figcaption></figure>
     <button type="button" class="ab-nav ab-n2" aria-label="Next artwork"><i data-ic="arrow"></i></button>
   </dialog>
+  <!-- RESERVED: Exhibitions, prints and commissions. Fills from SHOWS in src/core.js. -->
+  <div class="slot" data-slot="shows" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Exhibitions" aria-labelledby="shows-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Exhibitions</p><h2 class="h2" id="shows-h">Where my work <em>has been shown</em></h2></div></div>
+      <div class="rows" id="showsList"></div>
+    </section>
+  </div>
+  </div>
 </div>
 
 <!-- BLOGS -->
@@ -166,6 +216,16 @@
       <div class="tabs" id="btabs" role="group" aria-label="Filter posts"></div>
       <div class="bgrid" id="bgrid"></div>
     </section>
+  </div>
+  <!-- RESERVED: Bookshelf. Fills from BOOKS in src/core.js. -->
+  <div class="slot" data-slot="books" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Bookshelf" aria-labelledby="books-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Bookshelf</p><h2 class="h2" id="books-h">Books that <em>shaped how I design</em></h2></div></div>
+      <div class="shelf" id="bookList"></div>
+    </section>
+  </div>
   </div>
 </div>
 
@@ -275,6 +335,16 @@
       <figure class="cv-sheet"><img src="resume/cv.png" width="1902" height="2690" alt="Rohit Kumawat's resume: IIT Delhi, product management and design internships at Evvolv.ai and Aspora, projects FINN, Socius, InLens and Gutly, skills, positions and achievements." loading="lazy" decoding="async"><a href="mailto:rohitkumawat7109@gmail.com" aria-label="Email Rohit" style="left:14.89%;top:7.61%;width:23.23%;height:1.87%"></a><a href="https://rokudesignstudio.vercel.app/#home" target="_blank" rel="noopener" aria-label="Portfolio" style="left:57.66%;top:7.61%;width:6.97%;height:1.87%"></a><a href="https://www.linkedin.com/in/rohitkumawat7109/" target="_blank" rel="noopener" aria-label="LinkedIn" style="left:68.07%;top:7.61%;width:7.36%;height:1.87%"></a><a href="https://github.com/kuro7109" target="_blank" rel="noopener" aria-label="GitHub" style="left:78.86%;top:7.61%;width:6.25%;height:1.87%"></a><a href="https://enamholdingsbyroku.vercel.app/#brief" target="_blank" rel="noopener" aria-label="FINN live link" style="left:66.20%;top:39.57%;width:3.77%;height:1.77%"></a><a href="https://socius-ecru.vercel.app/#land" target="_blank" rel="noopener" aria-label="Socius live link" style="left:69.34%;top:47.53%;width:3.77%;height:1.77%"></a><a href="https://inlensbyrohitkumawat-tan.vercel.app/#welcome" target="_blank" rel="noopener" aria-label="InLens live link" style="left:43.46%;top:53.90%;width:3.77%;height:1.77%"></a><a href="https://gutlybyrohitkumawat.vercel.app" target="_blank" rel="noopener" aria-label="Gutly live link" style="left:43.55%;top:60.27%;width:3.77%;height:1.77%"></a></figure>
     </section>
   </div>
+  <!-- RESERVED: Certifications. Fills from CERTS in src/core.js. -->
+  <div class="slot" data-slot="certs" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="Certifications" aria-labelledby="certs-h">
+      <div class="shead"><div><p class="kick"><b>00</b> Certifications</p><h2 class="h2" id="certs-h">Courses <em>and certificates</em></h2></div></div>
+      <div class="rows" id="certList"></div>
+    </section>
+  </div>
+  </div>
 </div>
 
 <div class="page" data-page="book" hidden>
@@ -305,6 +375,16 @@
         <a class="btn pri bsend" id="bkSend" href="#book" aria-disabled="true">Request this slot <i data-ic="arrow"></i></a>
       </form>
     </section>
+  </div>
+  <!-- RESERVED: FAQ. Fills from FAQ in src/core.js. -->
+  <div class="slot" data-slot="faq" hidden>
+  <div class="hr"></div>
+  <div class="frame">
+    <section class="sec" data-rail="FAQ" aria-labelledby="faq-h">
+      <div class="shead"><div><p class="kick"><b>00</b> FAQ</p><h2 class="h2" id="faq-h">Before <em>we talk</em></h2></div></div>
+      <div class="faq" id="faqList"></div>
+    </section>
+  </div>
   </div>
 </div>
 </main>
