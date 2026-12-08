@@ -35,9 +35,25 @@ function placeInd(){
   navInd.classList.remove("off"); navInd.style.width=r.width+"px"; navInd.style.transform=`translateX(${r.left-nr.left-nav.clientLeft}px)`;
 }
 function trackInd(ms=650){ const t0=performance.now(); (function f(t){ placeInd(); if(t-t0<ms) requestAnimationFrame(f); })(t0); }
-let condensed=false, navHover=false;
-function setCondensed(){ const c=scrollY>64&&!navHover; if(c!==condensed){ condensed=c; site.classList.toggle("condensed",c); trackInd(); } }
+let condensed=false, navHover=false, tight=false;
+function setCondensed(){ const c=tight||(scrollY>64&&!navHover); if(c!==condensed){ condensed=c; site.classList.toggle("condensed",c); trackInd(); } }
 addEventListener("scroll",setCondensed,{passive:true});
+/* Tablets, small laptops and phones held sideways (761px and up): if the full bar with labels
+   doesn't fit, keep the compact icon bar even at the top of the page. Measured on a hidden copy,
+   so wide screens where it fits behave exactly as before. Phones (760px and below) have their own CSS. */
+function fitBar(){
+  const row=site.querySelector(".row"); if(!row) return;
+  let t=false;
+  if(innerWidth>760){
+    const probe=document.createElement("header"); probe.className="site"; probe.setAttribute("aria-hidden","true");
+    probe.style.cssText="position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none";
+    const copy=row.cloneNode(true); copy.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id")); copy.style.width="max-content";
+    probe.appendChild(copy); document.body.appendChild(probe); const need=copy.scrollWidth; probe.remove();
+    t=row.getBoundingClientRect().left+need>innerWidth-8; // only when it would actually run off the screen
+  }
+  site.classList.toggle("tight",t); if(t!==tight){ tight=t; setCondensed(); }
+}
+queueMicrotask(fitBar); /* after the rest of this script has set up the nav state */ addEventListener("resize",()=>{ clearTimeout(fitBar.t); fitBar.t=setTimeout(fitBar,120); }); document.fonts?.ready.then(fitBar);
 if(fine){ site.addEventListener("pointerenter",()=>{ navHover=true; setCondensed(); }); site.addEventListener("pointerleave",()=>{ navHover=false; setCondensed(); }); }
 addEventListener("resize",()=>placeInd());
 
@@ -221,8 +237,14 @@ addEventListener("scroll",railKick,{passive:true}); addEventListener("resize",ra
   function next(){ setScene(idx%(S.length-1)+1); } // aurora (0) is skipped: rain → snow → clouds → sun
   setScene(1);
   // pointer
-  hero.addEventListener("pointermove",e=>{ const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; ptr.vx=x-ptr.x; ptr.vy=y-ptr.y; ptr.x=x; ptr.y=y; ptr.in=true; },{passive:true});
-  hero.addEventListener("pointerleave",()=>{ ptr.in=false; ptr.x=ptr.y=-999; });
+  hero.addEventListener("pointermove",e=>{ if(e.pointerType==="touch") return; const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; ptr.vx=x-ptr.x; ptr.vy=y-ptr.y; ptr.x=x; ptr.y=y; ptr.in=true; },{passive:true});
+  hero.addEventListener("pointerleave",e=>{ if(e.pointerType==="touch") return; ptr.in=false; ptr.x=ptr.y=-999; });
+  // touch: follow the finger with touch events, which keep firing while the page scrolls under it
+  const tfollow=e=>{ const t=e.touches[0]; if(!t) return; const r=cv.getBoundingClientRect(), x=t.clientX-r.left, y=t.clientY-r.top;
+    ptr.vx=ptr.in?x-ptr.x:0; ptr.vy=ptr.in?y-ptr.y:0; ptr.x=x; ptr.y=y; ptr.in=true; };
+  const tleave=e=>{ if(!e.touches.length){ ptr.in=false; ptr.x=ptr.y=-999; } };
+  hero.addEventListener("touchstart",tfollow,{passive:true}); hero.addEventListener("touchmove",tfollow,{passive:true});
+  hero.addEventListener("touchend",tleave,{passive:true}); hero.addEventListener("touchcancel",tleave,{passive:true});
   hero.addEventListener("click",e=>{ if(e.target.closest("a,button,.acc,.note,input")) return; next(); haptic("light"); });
   // cycle: every 3s (2s on phones) while the hero is on screen; snow lingers three times as long so it can pile up
   const mob=matchMedia("(max-width: 767px)");

@@ -65,14 +65,25 @@
       // bow each line outward a little so it follows the globe
       const mx2=(A.x+B.x)/2, my2=(A.y+B.y)/2, ox=mx2-W/2, oy=my2-H/2, k=.12;
       ctx.strokeStyle=`rgba(${ink},${al})`; ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.quadraticCurveTo(mx2+ox*k,my2+oy*k,B.x,B.y); ctx.stroke(); }
-    const order=nodes.map((_,i)=>i).sort((i,j)=>P[i].z-P[j].z);
+    const order=nodes.map((_,i)=>i).sort((i,j)=>P[i].z-P[j].z), labels=[];
     for(const i of order){ const nd=nodes[i], p=P[i], d=depth(p.z), dim=hover>-1&&!lit.has(i);
       const al=dim?.12:(.25+.75*d), r=(nd.hub?5.5:3)*p.s;
       ctx.fillStyle=`rgba(${ink},${al})`; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fill();
       if(nd.hub){ ctx.strokeStyle=`rgba(${ink},${al*.35})`; ctx.beginPath(); ctx.arc(p.x,p.y,r+5,0,7); ctx.stroke(); }
       const la=dim?.1:(nd.hub?.35+.65*d:(small&&d<.55?0:.12+.7*d*d));
-      if(la>.06){ ctx.fillStyle=`rgba(${ink},${la})`; ctx.font=nd.hub?`600 ${Math.round(15*p.s*fs)}px "TikTok Sans",system-ui,sans-serif`:`${Math.round(12*p.s*fs)}px "TikTok Sans",system-ui,sans-serif`;
+      if(la>.06){ const font=nd.hub?`600 ${Math.round(15*p.s*fs)}px "TikTok Sans",system-ui,sans-serif`:`${Math.round(12*p.s*fs)}px "TikTok Sans",system-ui,sans-serif`;
+        if(small){ labels.push({i,nd,p,d,la,r,font}); continue; } // phones: placed after the dots, see below
+        ctx.fillStyle=`rgba(${ink},${la})`; ctx.font=font;
         ctx.textAlign="center"; ctx.textBaseline="top"; const tw=ctx.measureText(nd.n).width/2+4; ctx.fillText(nd.n,clamp(p.x,tw,W-tw),p.y+r+(nd.hub?8:5)); }
+    }
+    if(small&&labels.length){
+      // Phones: hubs and the nearest labels first; any label that would overlap one already placed is skipped
+      labels.sort((a,b)=>(b.nd.hub-a.nd.hub)||(b.i===hover)-(a.i===hover)||(b.d-a.d));
+      const placed=[]; ctx.textAlign="center"; ctx.textBaseline="top";
+      for(const L of labels){ ctx.font=L.font; const w=ctx.measureText(L.nd.n).width, h=parseInt(L.font.match(/(\d+)px/)[1],10);
+        const x=clamp(L.p.x,w/2+4,W-w/2-4), y=L.p.y+L.r+(L.nd.hub?8:5), box=[x-w/2-3,y-2,x+w/2+3,y+h+2];
+        if(placed.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) continue;
+        placed.push(box); ctx.fillStyle=`rgba(${ink},${L.la})`; ctx.fillText(L.nd.n,x,y); }
     }
   }
   function pick(){ let best=-1,bd=18; P.forEach((p,i)=>{ const d=Math.hypot(p.x-mx,p.y-my); if(d<bd&&p.z>-.2){ bd=d; best=i; } }); return best; }

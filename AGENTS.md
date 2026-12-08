@@ -64,7 +64,37 @@ Use these tokens; never hard-code colours that should follow the theme.
   `svg("name")` in JS.
 - Copy voice: plain, short and first person ("I"). Sentence case. Rohit's philosophy is minimal and
   functional: "design you barely notice, because it just works".
-- The site is built for laptops and desktops (the loader says so), but it must not break on phones.
+- The site is designed on laptops and desktops (the loader still says "Best viewed on a laptop or
+  desktop", and the owner wants that note kept), but it is fully responsive. See "Phones, tablets and
+  touch" below before changing any layout.
+
+### Phones, tablets and touch
+
+The owner's rule: **1280px and wider must stay exactly as it is.** Every mobile change lives in the
+"PHONES AND TABLETS" block at the end of the stylesheet in `src/head.html`, inside a max-width query,
+so desktop never changes. Check desktop with a before/after layout comparison, not by eye.
+
+- Breakpoints: 760px and below is a phone (header icons only, one-column grids, full-screen chat).
+  374px and below is a small phone (the top bar shares the width evenly). 761px to about 1200px is a
+  tablet, small laptop or sideways phone: `fitBar()` in `src/app.js` measures a hidden copy of the
+  full top bar, and if it would run off the screen it adds `.tight` so the compact icon bar stays on
+  even at the top of the page. Wider screens behave exactly as before.
+- Hover effects go inside `@media (hover:hover){...}` so they never stick on after a tap. Keep
+  `:focus-visible` styles outside that query for keyboard users.
+- Tap targets are at least 40px on phones and touch-first devices
+  (`@media (max-width:760px), (pointer:coarse)`). Text links get a taller invisible `::before` hit area
+  so their look doesn't change.
+- Inputs use 16px+ text so iPhones don't zoom in when you tap them.
+- Arts: on phones the hub's preview fan sits in the top-right of each card above the title, and the
+  collection fly-through narrows its sideways spread (`spread()` in `src/app2.js`) so artworks stay on
+  screen. The skills map (`src/globe.js`) skips any label that would overlap a nearer one on phones.
+- Chat on phones is a full-screen sheet that follows the on-screen keyboard (`--vvh`/`--vvt` from
+  `visualViewport`), locks the page behind it and doesn't open the keyboard by itself. The chat button
+  slides away while scrolling down and comes back on scroll up or when scrolling stops.
+- The hero snow reads touch events, so a finger swipe flicks the snow even while the page scrolls.
+- Before shipping a layout change, check 320, 360, 375, 390 and 430px wide, a sideways phone
+  (844x390), a tablet (768 and 1024) and 1280/1440/1920 on desktop: no sideways scrolling, nothing
+  cut off, no overlapping text, no script errors.
 
 ### The section pattern
 

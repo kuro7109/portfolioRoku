@@ -123,7 +123,7 @@ function confetti(from){
     const zt=t*G*.85, to=1-clamp(zt/(.55*P)); place(title,0,0,zt,to);
     cards.forEach((c,i)=>{ const z=(t-(i+1+LEAD))*G, s=SPOT[i%SPOT.length];
       const o=clamp((z+4.6*G)/(2*G))*(1-clamp((z-.22*P)/(.5*P)))*(1-.8*to);
-      place(c,s[0]*W,s[1]*H,z,o,true); });
+      place(c,s[0]*W*SX,s[1]*H*SY,z,o,true); });
     const ze=(t-SLOTS)*G; place(end,0,0,ze,clamp((ze+2.4*G)/(1.8*G)));
     bar.style.transform=`scaleX(${cur.toFixed(4)})`;
     const idx=Math.min(N,Math.max(1,Math.round(t-LEAD-.2)));
@@ -132,7 +132,13 @@ function confetti(from){
     if(cur!==tgt||Math.abs(mx-tx)>.0005||Math.abs(my-ty)>.0005) raf=requestAnimationFrame(frame);
   }
   const kick=()=>{ if(!raf) raf=requestAnimationFrame(frame); };
-  function sync(jump){ if(!track.offsetParent) return; W=innerWidth; H=innerHeight; tgt=prog(); if(jump) cur=tgt; kick(); }
+  /* Phones: narrow the sideways spread just enough that the widest artwork stays on screen
+     (SX/SY are 1 on wider screens, so tablets and desktops are unchanged). */
+  let SX=1, SY=1;
+  function spread(){ SX=SY=1; if(W>760||!cards.length) return;
+    const cw=Math.max(...cards.map(c=>c.offsetWidth)), ch=Math.max(...cards.map(c=>c.offsetHeight));
+    SX=Math.min(1,Math.max(0,(W-cw)/2-12)/(.32*W)); SY=Math.min(1,Math.max(0,(H-ch)/2-72)/(.17*H)); }
+  function sync(jump){ if(!track.offsetParent) return; W=innerWidth; H=innerHeight; spread(); tgt=prog(); if(jump) cur=tgt; kick(); }
   if(reduce) track.classList.add("flat");
   else {
     addEventListener("scroll",()=>sync(false),{passive:true});
@@ -324,9 +330,23 @@ function converse(box,q,scroll){
   f.addEventListener("submit",e=>{ e.preventDefault(); const v=q.value.trim(); if(!v) return; q.value=""; converse(out,v,()=>{}); });
 })();
 (function(){ // floating chat
-  const panel=$("#cpanel"), btn=$("#chatBtn"), msgs=$("#msgs"), f=$("#cform"), q=$("#cq");
-  const open=o=>{ panel.dataset.open=o; btn.setAttribute("aria-expanded",o); haptic("medium"); if(o) setTimeout(()=>q.focus({preventScroll:true}),200); };
+  const panel=$("#cpanel"), btn=$("#chatBtn"), msgs=$("#msgs"), f=$("#cform"), q=$("#cq"), wrap=panel.parentElement;
+  const phone=matchMedia("(max-width:760px)"), vv=window.visualViewport;
+  /* Phones: the panel is a full-screen sheet. It follows the visible area so the on-screen keyboard
+     never covers the input, the page behind it doesn't scroll, and the keyboard doesn't pop up by itself. */
+  const fitVV=()=>{ if(vv&&phone.matches&&panel.dataset.open==="true"){ panel.style.setProperty("--vvh",vv.height+"px"); panel.style.setProperty("--vvt",vv.offsetTop+"px"); msgs.scrollTop=1e6; }
+    else { panel.style.removeProperty("--vvh"); panel.style.removeProperty("--vvt"); } };
+  vv?.addEventListener("resize",fitVV); vv?.addEventListener("scroll",fitVV);
+  const open=o=>{ panel.dataset.open=o; btn.setAttribute("aria-expanded",o); wrap.classList.toggle("is-open",o); wrap.classList.remove("away");
+    document.documentElement.classList.toggle("chat-lock",o&&phone.matches); fitVV(); haptic("medium");
+    if(o&&!phone.matches) setTimeout(()=>q.focus({preventScroll:true}),200); };
   btn.addEventListener("click",()=>open(panel.dataset.open!=="true"));
+  /* Phones: the chat button slides away while you scroll down, and comes back when you scroll up or stop */
+  let lastY=scrollY, idle=0;
+  addEventListener("scroll",()=>{ const y=scrollY, dy=y-lastY; lastY=y;
+    if(!phone.matches||panel.dataset.open==="true"){ wrap.classList.remove("away"); return; }
+    if(dy>6&&y>120) wrap.classList.add("away"); else if(dy<-6) wrap.classList.remove("away");
+    clearTimeout(idle); idle=setTimeout(()=>wrap.classList.remove("away"),900); },{passive:true});
   $("#csugs").innerHTML=SUGS.map(s=>`<button type="button">${esc(s)}</button>`).join("");
   const sc=()=>msgs.scrollTop=1e6;
   $$("#csugs button").forEach(b=>b.addEventListener("click",()=>converse(msgs,b.textContent,sc)));
