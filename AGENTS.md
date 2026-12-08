@@ -87,7 +87,18 @@ so desktop never changes. Check desktop with a before/after layout comparison, n
 - Inputs use 16px+ text so iPhones don't zoom in when you tap them.
 - Arts: on phones the hub's preview fan sits in the top-right of each card above the title, and the
   collection fly-through narrows its sideways spread (`spread()` in `src/app2.js`) so artworks stay on
-  screen. The skills map (`src/globe.js`) skips any label that would overlap a nearer one on phones.
+  screen.
+- Arts hints: every collection shows "Scroll down to walk through" under its title on all screens
+  (`.art-scroll`; it fades with the title as you scroll in; photostory folders are inserted above it).
+  "Scroll over a collection to step inside" becomes "Tap a collection to step inside" on phones and
+  touch tablets (`.h-wheel` / `.h-tap` spans). On phones the hub's hint sits just under the top bar.
+- Skills globe on phones (under 600px, `drawPhone()` in `src/globe.js`): "one group at a time". Only
+  the six group names are labelled; the group facing you also shows its skills and links, the rest
+  stays faint, and tapping a group spins it to the front. A "Tap a group to see its skills" tip sits
+  under it (`.net-tip`). Laptops, desktops and tablets draw the full graph, pixel-identical to before.
+- Never give an element that scripts hide with the `hidden` attribute a `display` value in CSS without
+  `:not([hidden])`, or it will stop hiding (this hid nothing on the Arts hub once and showed it above
+  every collection).
 - Chat on phones is a full-screen sheet that follows the on-screen keyboard (`--vvh`/`--vvt` from
   `visualViewport`), locks the page behind it and doesn't open the keyboard by itself. The chat button
   slides away while scrolling down and comes back on scroll up or when scrolling stops.

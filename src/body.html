@@ -94,6 +94,7 @@
     <section class="sec net-sec" data-rail="Skills" aria-labelledby="hn-h">
       <div class="shead"><div><p class="kick"><b>04</b> Skills</p><h2 class="h2" id="hn-h">How everything I do <em>connects</em></h2></div></div>
       <div class="net" id="net"><canvas id="netCv" role="img" aria-label="A rotating network of Rohit's skills: product design, product management, branding, research, AI tools and machine learning, each linked to the tools and methods behind it"></canvas></div>
+      <p class="net-tip">Tap a group to see its skills</p>
     </section>
   </div>
   <!-- RESERVED: Latest writing. Shows the newest posts once HOME_WRITING is true in src/core.js. -->
@@ -170,7 +171,7 @@
   <section class="art-hub" id="artHub" data-rail="Artworks" aria-labelledby="ah-h">
     <h1 class="sr" id="ah-h">Artworks</h1>
     <div class="ah-grid" id="ahGrid"></div>
-    <p class="ah-hint"><i data-ic="arrow"></i>Scroll over a collection to step inside</p>
+    <p class="ah-hint"><i data-ic="arrow"></i><span class="h-wheel">Scroll over a collection to step inside</span><span class="h-tap">Tap a collection to step inside</span></p>
   </section>
   <a class="art-back" id="artBack" href="#arts" hidden><i data-ic="arrow"></i>All artworks</a>
 <section class="art3d" id="artTrack" data-rail="Artworks" hidden aria-labelledby="a-h">
@@ -180,6 +181,7 @@
           <p class="kick"><span class="adot" aria-hidden="true"></span><b>Arts</b> Personal archive</p>
           <h1 class="art-t" id="a-h">Artworks<span>.</span></h1>
           <p class="art-aside">A space to make without a brief. Paintings, sketches and digital pieces, made for the joy of making.</p>
+          <p class="art-scroll"><i data-ic="arrow"></i>Scroll down to walk through</p>
         </div>
         <div class="art-end" id="artEnd"><b>RK</b><p id="artEndT"></p></div>
       </div>
@@ -187,7 +189,7 @@
     </div>
   </section>
   <section class="art-next" id="artNext" data-rail="More" hidden aria-label="More collections">
-    <p class="kick"><b>Keep exploring</b> Scroll over a collection to step inside</p>
+    <p class="kick"><b>Keep exploring</b> <span class="h-wheel">Scroll over a collection to step inside</span><span class="h-tap">Tap a collection to step inside</span></p>
     <div class="ah-grid two" id="artNextGrid"></div>
   </section>
   <dialog class="artbox" id="artBox" aria-label="Artwork viewer">

@@ -85,7 +85,7 @@ function confetti(from){
     title.querySelector(".kick").innerHTML=set.parent?`<span class="adot" aria-hidden="true"></span><b>${esc(set.parentT)}</b> Photostory`:`<span class="adot" aria-hidden="true"></span><b>Arts</b> ${esc(set.t)}`;
     title.querySelector(".art-folders")?.remove();
     const st=(set.stories||[]).filter(live);
-    if(st.length) title.insertAdjacentHTML("beforeend",`<div class="art-folders">${st.map(s=>{ const th=(s.peek||[]).map(t=>s.items.find(a=>a.t===t)).filter(Boolean).slice(0,3);
+    if(st.length) (title.querySelector(".art-scroll")||title).insertAdjacentHTML(title.querySelector(".art-scroll")?"beforebegin":"beforeend",`<div class="art-folders">${st.map(s=>{ const th=(s.peek||[]).map(t=>s.items.find(a=>a.t===t)).filter(Boolean).slice(0,3);
       return `<a class="art-folder" href="#arts/${esc(s.k)}"><span class="af-th" aria-hidden="true">${th.map(a=>`<img src="${esc(a.src)}" alt="" loading="lazy" decoding="async">`).join("")}</span><span class="af-tx"><small>Photostory · ${s.items.length} frames</small><b>${esc(s.t)}</b></span>${svg("arrow")}</a>`; }).join("")}</div>`);
     $("#artCount").textContent=real.length?"":"Coming soon";
     $("#artEndT").textContent=real.length?"That's this collection, for now.":"Pieces are on their way.";
